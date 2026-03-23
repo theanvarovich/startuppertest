@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Startupper Test — Target International School</title>
+<meta name="description" content="Yosh startupperlar salohiyatini 3 bosqichli test orqali baholash platformasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#05070A;--surface:#0C1018;--surface2:#111822;--border:#1A2233;
+--emerald:#2DD4A0;--emerald-dim:#1A8A66;--iron:#3B82F6;--iron-dim:#1E3A8A;
+--gold:#D4A03E;--gold-dim:#8B6914;
+--text:#E8ECF4;--muted:#6B7A99;--danger:#EF4444;--success:#22C55E;
+--font-head:'Syne',serif;--font-body:'DM Sans',sans-serif;
+--radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;background:
+radial-gradient(ellipse 600px 400px at 20% 20%,rgba(45,212,160,.06),transparent),
+radial-gradient(ellipse 500px 500px at 80% 60%,rgba(59,130,246,.05),transparent),
+radial-gradient(ellipse 400px 300px at 50% 80%,rgba(212,160,62,.04),transparent);
+pointer-events:none;z-index:0}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{0%{opacity:.2}100%{opacity:.8}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px rgba(212,160,62,.3)}50%{box-shadow:0 0 40px rgba(212,160,62,.6)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:20px}
+.stage{display:none;animation:fadeUp .5s ease forwards}
+.stage.active{display:block}
+/* PROGRESS */
+.progress-bar{display:flex;justify-content:center;align-items:center;gap:36px;padding:24px 0 32px;margin-bottom:8px}
+.progress-bar.hidden{display:none}
+.dot-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);transition:.3s}
+.dot.active{background:var(--iron);border-color:var(--iron);box-shadow:0 0 12px rgba(59,130,246,.5)}
+.dot.done{background:var(--gold);border-color:var(--gold)}
+.dot-label{font-size:11px;color:var(--muted);font-weight:500}
+.dot-line{width:60px;height:2px;background:var(--border);margin-bottom:20px}
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;background:var(--iron-dim);color:var(--iron);margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase}
+.tag.gold{background:rgba(212,160,62,.15);color:var(--gold)}
+.tag.emerald{background:rgba(45,212,160,.12);color:var(--emerald)}
+/* HOME */
+#home{text-align:center;padding-top:10vh}
+.rocket-wrap{animation:float 4s ease-in-out infinite;margin-bottom:36px}
+.rocket-wrap svg{width:120px;height:auto}
+#home h1{font-family:var(--font-head);font-size:clamp(2.4rem,5vw,4rem);font-weight:800;background:linear-gradient(135deg,#fff,var(--iron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+#home .subtitle{color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto 36px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:var(--radius-sm);font-family:var(--font-body);font-size:1rem;font-weight:600;border:none;cursor:pointer;transition:.3s}
+.btn-primary{background:linear-gradient(135deg,var(--iron),#2563EB);color:#fff}
+.btn-primary:hover{box-shadow:0 4px 24px rgba(59,130,246,.4);transform:translateY(-2px)}
+.btn-accent{background:linear-gradient(135deg,var(--gold),#B8860B);color:#fff}
+.btn-accent:hover{box-shadow:0 4px 24px rgba(212,160,62,.4);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--iron);color:var(--text)}
+.note{color:var(--muted);font-size:.85rem;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:6px}
+/* STAGE HEADERS */
+.stage-head{text-align:center;margin-bottom:32px}
+.stage-head h2{font-family:var(--font-head);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin:8px 0}
+.stage-head p{color:var(--muted);max-width:500px;margin:0 auto;line-height:1.6}
+/* QUESTIONS */
+.q-counter{text-align:center;font-size:.95rem;color:var(--muted);margin-bottom:20px}
+.q-counter span{color:var(--emerald);font-weight:600}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+.q-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.q-num{font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--iron)}
+.q-text{font-size:1rem;line-height:1.7;margin-bottom:18px;white-space:pre-line}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;text-align:left;color:var(--text);font-size:.92rem;cursor:pointer;transition:.2s;font-family:var(--font-body)}
+.opt-btn:hover:not(.locked){border-color:var(--iron);background:#141C2A}
+.opt-btn.correct{border-color:var(--success);background:rgba(34,197,94,.1);color:var(--success)}
+.opt-btn.wrong{border-color:var(--danger);background:rgba(239,68,68,.1);color:var(--danger)}
+.opt-btn.locked{cursor:default;opacity:.85}
+.q-feedback{margin-top:12px;font-size:.88rem;font-weight:600;padding:6px 14px;border-radius:8px;display:inline-block}
+.q-feedback.correct{background:rgba(34,197,94,.1);color:var(--success)}
+.q-feedback.wrong{background:rgba(239,68,68,.1);color:var(--danger)}
+.score-summary{text-align:center;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin:24px 0}
+.score-summary .big{font-family:var(--font-head);font-size:2rem;color:var(--emerald)}
+/* STAGE 2 */
+.select-wrap{position:relative;margin-bottom:20px}
+.select-wrap select{width:100%;padding:16px 20px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:1rem;font-family:var(--font-body);appearance:none;cursor:pointer}
+.select-wrap select:focus{outline:none;border-color:var(--iron)}
+.select-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.confirm-badge{display:none;padding:10px 18px;background:rgba(212,160,62,.1);border:1px solid var(--gold-dim);border-radius:var(--radius-sm);color:var(--gold);font-weight:600;text-align:center;margin-bottom:24px;animation:fadeUp .4s ease}
+.confirm-badge.show{display:block}
+textarea{width:100%;min-height:120px;padding:16px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font-body);font-size:.95rem;resize:vertical}
+textarea:focus{outline:none;border-color:var(--iron)}
+textarea::placeholder{color:var(--muted)}
+/* STAGE 3 */
+.info-box{background:rgba(59,130,246,.08);border:1px solid var(--iron-dim);border-radius:var(--radius-sm);padding:18px 22px;color:var(--iron);font-size:.92rem;line-height:1.6;margin-bottom:28px;display:flex;gap:10px;align-items:flex-start}
+.timer-section{text-align:center;padding:30px 0}
+.timer-input-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:30px}
+.timer-input-wrap label{color:var(--muted);font-size:.95rem}
+.timer-input-wrap input[type=number]{width:80px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:1.1rem;text-align:center;font-family:var(--font-body)}
+.timer-input-wrap input:focus{outline:none;border-color:var(--iron)}
+.timer-display{font-family:var(--font-head);font-size:clamp(3rem,8vw,5rem);font-weight:800;background:linear-gradient(135deg,#fff,var(--iron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:24px;transition:.3s}
+.timer-display.running{background:linear-gradient(135deg,var(--gold),#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 2s infinite}
+.timer-display.done{background:linear-gradient(135deg,var(--emerald),#10B981);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.timer-status{color:var(--muted);font-size:.95rem;margin-top:16px;min-height:24px}
+/* RESULT */
+#result{text-align:center;padding-top:8vh}
+.success-icon{animation:popIn .6s ease;margin-bottom:24px}
+.success-icon i{color:var(--emerald);width:72px;height:72px}
+#result h2{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:8px}
+#result .sub{color:var(--muted);margin-bottom:36px;font-size:1rem}
+.score-ring{width:140px;height:140px;border-radius:50%;border:4px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 32px;box-shadow:0 0 30px rgba(212,160,62,.2)}
+.score-ring .num{font-family:var(--font-head);font-size:2.6rem;font-weight:800;color:var(--gold)}
+.score-ring .lbl{font-size:.8rem;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:36px}
+.badge{padding:10px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.88rem;color:var(--emerald);font-weight:500;display:flex;align-items:center;gap:6px}
+/* ERRORS */
+.err-msg{color:var(--danger);font-size:.85rem;margin-top:8px;display:none;align-items:center;gap:4px}
+.err-msg.show{display:flex}
+/* NAV BUTTONS */
+.nav-row{display:flex;justify-content:flex-end;margin-top:28px;gap:12px}
+/* RESPONSIVE */
+@media(max-width:600px){
+.opts{grid-template-columns:1fr}
+.app{padding:14px}
+.card,.q-card{padding:18px}
+.badges{flex-direction:column;align-items:center}
+.progress-bar{gap:16px}
+.dot-line{width:30px}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="app">
+<!-- PROGRESS -->
+<div class="progress-bar hidden" id="progressBar">
+<div class="dot-wrap"><div class="dot" id="dot1"></div><span class="dot-label">Mantiq</span></div>
+<div class="dot-line"></div>
+<div class="dot-wrap"><div class="dot" id="dot2"></div><span class="dot-label">G'oya</span></div>
+<div class="dot-line"></div>
+<div class="dot-wrap"><div class="dot" id="dot3"></div><span class="dot-label">Pitch</span></div>
+</div>
+
+<!-- HOME -->
+<div class="stage active" id="home">
+<div class="rocket-wrap">
+<svg viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M60 8 C60 8 30 50 30 110 L90 110 C90 50 60 8 60 8Z" fill="#0C1018" stroke="#3B82F6" stroke-width="2"/>
+<path d="M60 8 C60 8 45 35 40 60 L80 60 C75 35 60 8 60 8Z" fill="#3B82F6" opacity=".3"/>
+<circle cx="60" cy="75" r="12" fill="#111822" stroke="#3B82F6" stroke-width="1.5"/>
+<circle cx="60" cy="75" r="6" fill="#3B82F6" opacity=".4"/>
+<path d="M30 95 L12 130 L30 115Z" fill="#3B82F6"/>
+<path d="M90 95 L108 130 L90 115Z" fill="#3B82F6"/>
+<rect x="42" y="110" width="36" height="16" rx="2" fill="#0C1018" stroke="#1A2233"/>
+<path d="M48 126 Q52 170 60 175 Q68 170 72 126Z" fill="url(#flameGrad)"/>
+<path d="M53 126 Q57 155 60 158 Q63 155 67 126Z" fill="#FBBF24" opacity=".8"/>
+<defs><linearGradient id="flameGrad" x1="60" y1="126" x2="60" y2="175" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D4A03E"/><stop offset="1" stop-color="#EF4444" stop-opacity=".6"/>
+</linearGradient></defs>
+</svg>
+</div>
+<h1>Startupper Test</h1>
+<p class="subtitle">Bu platforma yosh startupperlar salohiyatini 3 bosqichli test orqali baholash uchun mo'ljallangan.</p>
+<button class="btn btn-primary" onclick="goTo('stage1')"><i data-lucide="rocket" style="width:18px;height:18px"></i> Testni boshlash</button>
+<p class="note"><i data-lucide="clock" style="width:14px;height:14px"></i> 3-bosqichda siz o'z g'oyangizni pitch qilasiz. Sizga vaqt belgilash imkoniyati beriladi.</p>
+</div>
+
+<!-- STAGE 1 -->
+<div class="stage" id="stage1">
+<div class="stage-head"><span class="tag">1-bosqich</span><h2>Mantiqiy masalalar</h2><p>Har bir to'g'ri javob 1 ball. Jami 10 ball.</p></div>
+<div class="q-counter"><span id="answeredCount">0</span> / 10 savol javoblandi</div>
+<div id="questionsWrap"></div>
+<div class="score-summary" id="s1Summary" style="display:none"><p>Siz <span class="big" id="s1ScoreText"></span> ta to'g'ri javob berdingiz</p></div>
+<div class="nav-row"><span class="err-msg" id="s1Err"><i data-lucide="alert-circle" style="width:14px;height:14px"></i> Barcha savollarga javob bering</span><button class="btn btn-primary" onclick="nextFromS1()">Keyingi <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button></div>
+</div>
+
+<!-- STAGE 2 -->
+<div class="stage" id="stage2">
+<div class="stage-head"><span class="tag">2-bosqich</span><h2>Yo'nalish tanlash va G'oya baholash</h2><p>Birinchi startup yo'nalishingizni tanlang, keyin g'oyangizni baholaylik.</p></div>
+<div class="card">
+<label style="display:block;margin-bottom:10px;font-weight:600">Startup yo'nalishingizni tanlang</label>
+<div class="select-wrap">
+<select id="sectorSelect" onchange="onSectorChange()">
+<option value="">— Tanlang —</option>
+<option value="💳 Fintech">💳 Fintech</option><option value="🏥 Healthtech">🏥 Healthtech</option>
+<option value="📚 Edtech">📚 Edtech</option><option value="✈️ Travel">✈️ Travel</option>
+<option value="🛒 E-commerce">🛒 E-commerce</option><option value="🏠 Proptech">🏠 Proptech</option>
+<option value="🌾 AgriTech">🌾 AgriTech</option><option value="⚡ Energy">⚡ Energy</option>
+<option value="🎮 Gaming">🎮 Gaming</option><option value="🤝 Social Economy">🤝 Social Economy</option>
+<option value="🛠️ Enterprise Tools">🛠️ Enterprise Tools</option><option value="🔬 DeepTech">🔬 DeepTech</option>
+<option value="🗺️ Tourism Services">🗺️ Tourism Services</option>
+</select>
+<span class="select-arrow"><i data-lucide="chevron-down" style="width:18px;height:18px"></i></span>
+</div>
+<div class="confirm-badge" id="sectorBadge"></div>
+</div>
+
+<div class="q-card"><div class="q-top"><span class="q-num">1</span><span class="tag emerald">Muammo tahlili</span></div>
+<p class="q-text">Siz tanlagan sohada odamlar duch keladigan eng katta qiyinchiliklar nima? 2-3 ta asosiy muammoni sanab, izohlang.</p>
+<textarea id="s2q1" placeholder="Masalan: foydalanuvchilar..."></textarea></div>
+
+<div class="q-card"><div class="q-top"><span class="q-num">2</span><span class="tag emerald">Yechim</span></div>
+<p class="q-text">Ushbu muammolarni qanday yechim bilan hal qilasiz? Mahsulot yoki xizmatingizni tasvirlab bering.</p>
+<textarea id="s2q2" placeholder="Mening yechimim..."></textarea></div>
+
+<div class="q-card"><div class="q-top"><span class="q-num">3</span><span class="tag emerald">Qiymat taklifi</span></div>
+<p class="q-text">Sizning yechimingiz kimga yordam beradi va nima uchun boshqalardan qiymatli?</p>
+<textarea id="s2q3" placeholder="Bizning asosiy foydalanuvchilarimiz..."></textarea></div>
+
+<div class="nav-row"><span class="err-msg" id="s2Err"><i data-lucide="alert-circle" style="width:14px;height:14px"></i> Barcha maydonlarni to'ldiring</span><button class="btn btn-primary" onclick="nextFromS2()">Keyingi <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button></div>
+</div>
+
+<!-- STAGE 3 -->
+<div class="stage" id="stage3">
+<div class="stage-head"><span class="tag">3-bosqich</span><h2>Pitch uchun vaqt belgilash</h2><p>O'z g'oyangizni pitch qiling. Vaqtni o'zingiz belgilashingiz mumkin.</p></div>
+<div class="info-box"><i data-lucide="info" style="width:18px;height:18px;flex-shrink:0;margin-top:2px"></i><span>Pitch davomida o'zingiz, muammo, yechim va nima uchun ishonayotganingiz haqida gapirishingiz mumkin.</span></div>
+<div class="timer-section">
+<div class="timer-input-wrap"><label for="timerMin">Daqiqa soni:</label><input type="number" id="timerMin" min="1" max="10" value="3"></div>
+<div class="timer-display" id="timerDisplay">03:00</div>
+<div id="timerBtns">
+<button class="btn btn-accent" id="startBtn" onclick="startTimer()"><i data-lucide="play" style="width:16px;height:16px"></i> Pitchni boshlash</button>
+<button class="btn btn-ghost" id="resetBtn" onclick="resetTimer()" style="display:none"><i data-lucide="rotate-ccw" style="width:16px;height:16px"></i> Qayta boshlash</button>
+</div>
+<p class="timer-status" id="timerStatus">Tayyor bo'lgach, tugmani bosing</p>
+</div>
+<div class="nav-row"><button class="btn btn-primary" onclick="goTo('result')">Testni yakunlash <i data-lucide="check-circle" style="width:16px;height:16px"></i></button></div>
+</div>
+
+<!-- RESULT -->
+<div class="stage" id="result">
+<div class="success-icon"><i data-lucide="check-circle-2" style="width:72px;height:72px;color:var(--emerald)"></i></div>
+<h2>Tabriklaymiz! 🚀</h2>
+<p class="sub">Siz 3 bosqichli Startupper Testini muvaffaqiyatli yakunladingiz.</p>
+<div class="score-ring"><span class="num" id="finalScore">0</span><span class="lbl">/ 10</span></div>
+<div class="badges">
+<div class="badge"><i data-lucide="brain" style="width:16px;height:16px"></i> Mantiqiy fikrlash</div>
+<div class="badge"><i data-lucide="lightbulb" style="width:16px;height:16px"></i> G'oya shakllantirish</div>
+<div class="badge"><i data-lucide="mic" style="width:16px;height:16px"></i> Pitch qilish</div>
+</div>
+<button class="btn btn-primary" onclick="restartAll()"><i data-lucide="refresh-cw" style="width:16px;height:16px"></i> Qayta boshlash</button>
+</div>
+</div>
+
+<script>
+// Stars
+(function(){const c=document.getElementById('stars');for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.width=s.style.height=(Math.random()*2+1)+'px';c.appendChild(s)}})();
+
+// State
+let s1Score=0,answered=0,timerInterval=null,timerRunning=false;
+
+// Questions data
+const questions=[
+{q:"Agar KITOB = 4+9+20+15+2 = 50 bo'lsa, DAFTAR so'zi qanday qiymatga ega?\n(A=1, B=2, C=3, ... Z=26 tartibida)",cat:"Mantiq",opts:["42","51","47","55"],ans:2},
+{q:"Quyidagi ketma-ketlikdagi tushirib qoldirilgan sonni toping:\n2, 6, 12, 20, 30, ?",cat:"Raqamlar ketma-ketligi",opts:["40","42","44","46"],ans:1},
+{q:"Tomonlari 6 sm va 8 sm bo'lgan to'g'ri burchakli uchburchakning gipotenuzasi necha sm?",cat:"Geometriya",opts:["10 sm","12 sm","14 sm","48 sm"],ans:0},
+{q:"KITOB : KUTUBXONA = RASM : ?",cat:"Analogiya",opts:["Chizmachilik","Muzey","Maktab","Doska"],ans:1},
+{q:"Uchta ketma-ket juft sonning yig'indisi 66.\nEng katta son qanday?",cat:"Arifmetika",opts:["20","22","24","26"],ans:2},
+{q:"5 do'st bir-birlari bilan bir marta qo'l berib ko'rishdi.\nJami nechta qo'l berishish bo'ldi?",cat:"Mantiqiy fikrlash",opts:["8","10","12","20"],ans:1},
+{q:"'Quyosh' so'ziga nisbatan 'issiqlik' qanday munosabatda bo'lsa,\n'Muzlatgich' so'ziga nisbatan qaysi so'z xuddi shunday munosabatda?",cat:"So'z mantiq",opts:["Elektr","Sovuqlik","Muzqaymoq","Metall"],ans:1},
+{q:"Bir do'konda narx 40% ga oshirildi, keyin 40% ga tushirildi.\nYakuniy narx dastlabki narxdan necha foiz kam yoki ko'p?",cat:"Foiz hisob",opts:["Xuddi shunday","16% kam","4% ko'p","10% kam"],ans:1},
+{q:"Agar 'MAKTAB' so'zi 'NBLUBC' deb yozilsa,\n'SINF' so'zi qanday yoziladi?",cat:"Kodlash mantiq",opts:["TJOG","TJOF","SINF","TKOH"],ans:0},
+{q:"Sardor 100,000 so'mga mahsulot sotib olib,\n20% foyda bilan sotdi. Foyda miqdori qancha?",cat:"Biznes mantiq",opts:["10,000 so'm","15,000 so'm","20,000 so'm","25,000 so'm"],ans:2}
+];
+const labels=['A','B','C','D'];
+
+// Render questions
+function renderQuestions(){
+const wrap=document.getElementById('questionsWrap');
+wrap.innerHTML='';
+questions.forEach((q,i)=>{
+const div=document.createElement('div');div.className='q-card';div.id='qcard'+i;
+div.innerHTML=`<div class="q-top"><span class="q-num">${i+1}.</span><span class="tag gold">${q.cat}</span></div>
+<p class="q-text">${q.q}</p>
+<div class="opts">${q.opts.map((o,j)=>`<button class="opt-btn" data-q="${i}" data-o="${j}" onclick="pickOpt(${i},${j})">${labels[j]}) ${o}</button>`).join('')}</div>
+<div class="q-feedback" id="fb${i}" style="display:none"></div>`;
+wrap.appendChild(div)});
+}
+
+// Pick option
+function pickOpt(qi,oi){
+const card=document.getElementById('qcard'+qi);
+const btns=card.querySelectorAll('.opt-btn');
+if(btns[0].classList.contains('locked'))return;
+const correct=questions[qi].ans;
+btns.forEach((b,j)=>{b.classList.add('locked');if(j===correct)b.classList.add('correct');if(j===oi&&oi!==correct)b.classList.add('wrong')});
+const fb=document.getElementById('fb'+qi);fb.style.display='inline-block';
+if(oi===correct){fb.className='q-feedback correct';fb.textContent='✓ To\'g\'ri!';s1Score++}
+else{fb.className='q-feedback wrong';fb.textContent='✗ Noto\'g\'ri. To\'g\'ri: '+labels[correct]}
+answered++;document.getElementById('answeredCount').textContent=answered;
+if(answered===10){document.getElementById('s1Summary').style.display='block';document.getElementById('s1ScoreText').textContent=s1Score+'/10'}
+}
+
+// Navigation
+function goTo(id){
+document.querySelectorAll('.stage').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+const pb=document.getElementById('progressBar');
+if(id==='home'||id==='result'){pb.classList.add('hidden')}else{pb.classList.remove('hidden')}
+// Update dots
+const d1=document.getElementById('dot1'),d2=document.getElementById('dot2'),d3=document.getElementById('dot3');
+d1.className=d2.className=d3.className='dot';
+if(id==='stage1'){d1.classList.add('active')}
+if(id==='stage2'){d1.classList.add('done');d2.classList.add('active')}
+if(id==='stage3'){d1.classList.add('done');d2.classList.add('done');d3.classList.add('active')}
+window.scrollTo({top:0,behavior:'smooth'});
+if(id==='result'){document.getElementById('finalScore').textContent=s1Score}
+setTimeout(()=>lucide.createIcons(),50);
+}
+
+// Stage 1 next
+function nextFromS1(){
+if(answered<10){document.getElementById('s1Err').classList.add('show');return}
+document.getElementById('s1Err').classList.remove('show');goTo('stage2');
+}
+
+// Stage 2
+function onSectorChange(){
+const v=document.getElementById('sectorSelect').value;
+const b=document.getElementById('sectorBadge');
+if(v){b.textContent=v+' yo\'nalishi tanlandi ✓';b.classList.add('show')}else{b.classList.remove('show')}
+}
+function nextFromS2(){
+const sel=document.getElementById('sectorSelect').value;
+const t1=document.getElementById('s2q1').value.trim();
+const t2=document.getElementById('s2q2').value.trim();
+const t3=document.getElementById('s2q3').value.trim();
+if(!sel||!t1||!t2||!t3){document.getElementById('s2Err').classList.add('show');return}
+document.getElementById('s2Err').classList.remove('show');goTo('stage3');
+}
+
+// Timer
+const timerDisp=document.getElementById('timerDisplay');
+const timerMin=document.getElementById('timerMin');
+const timerStat=document.getElementById('timerStatus');
+const startBtn=document.getElementById('startBtn');
+const resetBtn=document.getElementById('resetBtn');
+
+timerMin.addEventListener('input',()=>{
+if(!timerRunning){let m=Math.min(10,Math.max(1,parseInt(timerMin.value)||1));
+timerDisp.textContent=String(m).padStart(2,'0')+':00'}
+});
+
+function startTimer(){
+let totalSec=(parseInt(timerMin.value)||3)*60;timerRunning=true;
+timerMin.disabled=true;startBtn.style.display='none';resetBtn.style.display='inline-flex';
+timerDisp.className='timer-display running';
+timerStat.textContent='Pitch davom etmoqda... 🎤';
+timerInterval=setInterval(()=>{
+totalSec--;if(totalSec<0){clearInterval(timerInterval);timerRunning=false;
+timerDisp.textContent='00:00';timerDisp.className='timer-display done';
+timerStat.textContent='⏰ Vaqt tugadi! Ajoyib pitch!';return}
+let mm=Math.floor(totalSec/60),ss=totalSec%60;
+timerDisp.textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')},1000);
+}
+function resetTimer(){
+clearInterval(timerInterval);timerRunning=false;timerMin.disabled=false;
+startBtn.style.display='inline-flex';resetBtn.style.display='none';
+let m=parseInt(timerMin.value)||3;timerDisp.textContent=String(m).padStart(2,'0')+':00';
+timerDisp.className='timer-display';timerStat.textContent='Tayyor bo\'lgach, tugmani bosing';
+}
+
+// Restart
+function restartAll(){
+s1Score=0;answered=0;clearInterval(timerInterval);timerRunning=false;
+timerMin.disabled=false;timerMin.value=3;
+document.getElementById('sectorSelect').value='';
+document.getElementById('sectorBadge').classList.remove('show');
+document.getElementById('s2q1').value='';document.getElementById('s2q2').value='';document.getElementById('s2q3').value='';
+document.getElementById('s1Summary').style.display='none';
+document.getElementById('answeredCount').textContent='0';
+startBtn.style.display='inline-flex';resetBtn.style.display='none';
+timerDisp.className='timer-display';timerDisp.textContent='03:00';
+timerStat.textContent='Tayyor bo\'lgach, tugmani bosing';
+renderQuestions();goTo('home');
+}
+
+// Init
+renderQuestions();
+window.addEventListener('load',()=>lucide.createIcons());
+</script>
+</body>
+</html>
